@@ -1,0 +1,10 @@
+[
+  {
+    "id": "64d150f4-c859-46c7-b117-51f7fff00745",
+    "name": "System Administrator",
+    "email": "admin@example.com",
+    "passwordHash": "$2a$12$9wygkTygiPGtr2EKKeHqIu7WOg0lHVlY.Dy6LLmLhmd8Htd38cexe",
+    "role": "admin",
+    "createdAt": "2026-12-11T13:11:10.828Z"
+  }
+]

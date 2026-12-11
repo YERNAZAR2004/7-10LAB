@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101827" />
+  <title>SecureGate — Authentication & Authorization</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">S</span><span>secure<span class="brand-light">gate</span><small>IDENTITY PLATFORM</small></span></a>
+    <nav><a href="#features">Мүмкіндіктер</a><a href="#resources">Ресурстар</a><a href="#api">API</a></nav>
+    <div class="top-actions"><span class="status-dot"></span><span class="status-text">Жүйе белсенді</span><button class="btn btn-ghost" id="openLogin">Кіру</button><button class="btn btn-primary" id="openRegister">Тіркелу <span>↗</span></button></div>
+    <button class="mobile-menu" id="mobileMenu">☰</button>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> AUTHENTICATION · AUTHORIZATION · SECURITY</div>
+        <h1>Қауіпсіздік<br>әр <em>қадамнан</em><br>басталады.</h1>
+        <p class="hero-lead">Пайдаланушыларды сенімді тіркеу, JWT арқылы аутентификациялау және рөлге негізделген қолжетімділікті басқару.</p>
+        <div class="hero-buttons"><button class="btn btn-primary btn-large" id="heroRegister">Жүйені пайдалану <span>↗</span></button><a class="btn btn-outline btn-large" href="#features">Толығырақ <span>↓</span></a></div>
+        <div class="hero-proof"><div class="avatar-stack"><i>U</i><i>A</i><i>✓</i></div><span><b>2 рөл</b><small>Бір жүйе · нақты құқықтар</small></span><span class="proof-divider"></span><span class="secure-label">● JWT қорғанысы</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="security-card">
+          <div class="card-top"><span class="mini-icon">⌘</span><span class="live-tag"><i></i> LIVE SECURITY</span><span class="dots">•••</span></div>
+          <div class="shield-wrap"><div class="shield-glow"></div><svg viewBox="0 0 120 140" class="shield" aria-label="Қорғаныс белгісі"><path d="M60 7 105 24v37c0 31-19 55-45 70C34 116 15 92 15 61V24L60 7Z" fill="none" stroke="url(#sg)" stroke-width="4"/><path d="m39 68 14 14 29-31" fill="none" stroke="#73F0C4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="sg" x1="15" y1="7" x2="105" y2="131"><stop stop-color="#6B8CFF"/><stop offset="1" stop-color="#68E7C2"/></linearGradient></defs></svg></div>
+          <div class="verified"><span>✓</span> Identity verified</div>
+          <div class="card-divider"></div>
+          <div class="security-row"><span><i class="row-icon blue">⌁</i> JWT Token</span><b>ACTIVE</b></div>
+          <div class="security-row"><span><i class="row-icon green">◎</i> Role access</span><b>PROTECTED</b></div>
+          <div class="security-row"><span><i class="row-icon purple">⌑</i> Password hash</span><b>bcrypt</b></div>
+          <div class="card-footer"><span>SECURITY LEVEL</span><span class="level">HIGH <i>●●●●●</i></span></div>
+        </div>
+        <div class="float-chip chip-one"><span>✦</span><div><b>403</b><small>Access denied</small></div></div>
+        <div class="float-chip chip-two"><span class="chip-check">✓</span><div><b>200 OK</b><small>Authorized access</small></div></div>
+      </div>
+      <div class="hero-bottom-line"><span>01 / SECURE ACCESS</span><span>SCROLL TO EXPLORE</span><span>EST. 2026</span></div>
+    </section>
+
+    <section class="metrics wrap" id="features">
+      <div><strong>02</strong><span>Пайдаланушы рөлі</span></div><div><strong>JWT</strong><span>Токен негізіндегі кіру</span></div><div><strong>bcrypt</strong><span>Құпиясөзді хэштеу</span></div><div><strong>RBAC</strong><span>Рөлдік қолжетімділік</span></div>
+    </section>
+
+    <section class="section wrap">
+      <div class="section-heading"><div><span class="section-kicker">01 — CORE CAPABILITIES</span><h2>Қауіпсіз жүйенің<br><em>негізгі қабаттары.</em></h2></div><p>Әрбір сұраныс тексеруден өтеді. Пайдаланушы кім екенін дәлелдейді, ал жүйе оған қандай әрекеттер рұқсат етілгенін анықтайды.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-number">01</span><div class="feature-icon icon-blue">◈</div><h3>Аутентификация</h3><p>Email мен құпиясөзді тексеріп, сәтті кіргенде JWT токенін береді.</p><span class="feature-foot">IDENTITY VERIFICATION ↗</span></article>
+        <article class="feature-card"><span class="feature-number">02</span><div class="feature-icon icon-green">⌘</div><h3>Авторизация</h3><p>Customer және Admin рөлдері бойынша әрекеттерге рұқсат береді.</p><span class="feature-foot">ROLE-BASED ACCESS ↗</span></article>
+        <article class="feature-card"><span class="feature-number">03</span><div class="feature-icon icon-purple">⌑</div><h3>Құпиясөз қауіпсіздігі</h3><p>bcrypt алгоритмі құпиясөзді хэш түрінде сақтайды. Ашық мәтін сақталмайды.</p><span class="feature-foot">BCRYPT HASHING ↗</span></article>
+      </div>
+    </section>
+
+    <section class="roles-section">
+      <div class="wrap">
+        <div class="section-heading"><div><span class="section-kicker">02 — ACCESS CONTROL</span><h2>Әр рөлге —<br><em>өз мүмкіндігі.</em></h2></div><p>Қолжетімділік сервер жағында тексеріледі. Интерфейстегі батырманы жасыру қауіпсіздік механизмі болып саналмайды.</p></div>
+        <div class="role-grid">
+          <article class="role-card customer-card"><div class="role-head"><span class="role-symbol">◉</span><span class="role-tag">STANDARD ACCESS</span></div><h3>Customer</h3><p>Қарапайым пайдаланушы</p><ul><li><b>✓</b> Жүйеге тіркелу және кіру</li><li><b>✓</b> Ашық ресурстарды көру</li><li><b>✓</b> Жеке профильді ашу</li><li class="muted"><b>×</b> Ресурс қосу / өзгерту / жою</li></ul><span class="role-level">ACCESS LEVEL <strong>01 / 02</strong></span></article>
+          <article class="role-card admin-card"><div class="role-head"><span class="role-symbol">✳</span><span class="role-tag">FULL CONTROL</span></div><h3>Administrator</h3><p>Жүйе әкімшісі</p><ul><li><b>✓</b> Барлық customer мүмкіндіктері</li><li><b>✓</b> Жаңа ресурс қосу</li><li><b>✓</b> Ресурсты өзгерту</li><li><b>✓</b> Ресурсты жою және статистика</li></ul><span class="role-level">ACCESS LEVEL <strong>02 / 02</strong></span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="resources">
+      <div class="section-heading resource-heading"><div><span class="section-kicker">03 — PUBLIC RESOURCE LIBRARY</span><h2>Ресурстар <em>орталығы.</em></h2></div><p>Барлық пайдаланушы көре алатын деректер. Әкімші оларды басқару панелі арқылы толықтыра алады.</p></div>
+      <div class="resource-toolbar"><span id="resourceCount">Жүктелуде...</span><span class="resource-access"><i></i> PUBLIC ACCESS</span></div>
+      <div class="resource-grid" id="resourceGrid"><div class="loading-card">Ресурстар жүктелуде...</div></div>
+    </section>
+
+    <section class="dashboard-section" id="dashboard" hidden>
+      <div class="wrap">
+        <div class="dashboard-head"><div><span class="section-kicker">04 — PERSONAL WORKSPACE</span><h2 id="dashboardTitle">Жеке кабинет</h2><p id="dashboardSubtitle">Пайдаланушы ақпараты</p></div><button class="btn btn-outline" id="logoutBtn">Шығу ↗</button></div>
+        <div class="dashboard-grid">
+          <article class="panel profile-panel"><div class="panel-label">ACCOUNT PROFILE</div><div class="profile-avatar" id="profileInitial">U</div><h3 id="profileName">—</h3><p id="profileEmail">—</p><span class="role-pill" id="profileRole">CUSTOMER</span><div class="panel-note">Профиль деректері серверден JWT токені арқылы алынды.</div></article>
+          <article class="panel admin-panel" id="adminPanel" hidden><div class="panel-label">ADMIN CONTROL CENTER</div><div class="stats-row"><div><strong id="statUsers">—</strong><small>Пайдаланушы</small></div><div><strong id="statAdmins">—</strong><small>Admin</small></div><div><strong id="statResources">—</strong><small>Ресурс</small></div></div><div class="panel-divider"></div><h3>Жаңа ресурс қосу</h3><form id="resourceForm" class="resource-form"><input name="title" placeholder="Ресурс атауы" required><input name="category" placeholder="Санаты (мысалы: Нұсқаулық)"><textarea name="description" placeholder="Қысқаша сипаттамасы" required></textarea><button class="btn btn-primary" type="submit">+ Ресурс қосу</button></form><p class="form-feedback" id="adminFeedback"></p></article>
+          <article class="panel token-panel"><div class="panel-label">SESSION INFORMATION</div><h3>Қауіпсіз сессия</h3><div class="token-line"><span>Token type</span><b>Bearer JWT</b></div><div class="token-line"><span>Authorization</span><b class="token-active">● Active</b></div><div class="token-line"><span>Role guard</span><b>Enabled</b></div><button class="text-button" id="copyToken">Токенді көшіру ↗</button></article>
+        </div>
+        <div class="panel admin-panel full-panel" id="managePanel" hidden><div class="panel-label">RESOURCE MANAGEMENT</div><h3>Ресурстарды басқару</h3><div id="manageList" class="manage-list"></div></div>
+      </div>
+    </section>
+
+    <section class="api-section" id="api"><div class="wrap api-layout"><div><span class="section-kicker">05 — DEVELOPER INTERFACE</span><h2>API арқылы<br><em>басқару.</em></h2><p>REST API маршруттары аутентификация және авторизация middleware қабаттарымен қорғалған.</p><div class="api-note"><span>ⓘ</span> Admin маршруттары Bearer JWT токенін талап етеді.</div></div><div class="endpoint-list">
+      <div class="endpoint"><span class="method post">POST</span><code>/api/register</code><span>Тіркелу</span><b>PUBLIC</b></div>
+      <div class="endpoint"><span class="method post">POST</span><code>/api/login</code><span>Жүйеге кіру</span><b>PUBLIC</b></div>
+      <div class="endpoint"><span class="method get">GET</span><code>/api/resources</code><span>Ресурстар</span><b>PUBLIC</b></div>
+      <div class="endpoint"><span class="method get">GET</span><code>/api/profile</code><span>Профиль</span><b>AUTH</b></div>
+      <div class="endpoint"><span class="method post">POST</span><code>/api/resources</code><span>Қосу</span><b>ADMIN</b></div>
+      <div class="endpoint"><span class="method put">PUT</span><code>/api/resources/:id</code><span>Өзгерту</span><b>ADMIN</b></div>
+      <div class="endpoint"><span class="method delete">DELETE</span><code>/api/resources/:id</code><span>Жою</span><b>ADMIN</b></div>
+    </div></div></section>
+  </main>
+
+  <footer class="footer wrap"><a class="brand" href="#"><span class="brand-mark">S</span><span>secure<span class="brand-light">gate</span><small>IDENTITY PLATFORM</small></span></a><span>Authentication & Authorization Laboratory · 2026</span><span>BUILT WITH SECURITY IN MIND ↗</span></footer>
+
+  <div class="modal-backdrop" id="authModal" hidden><div class="modal"><button class="modal-close" id="closeModal">×</button><div class="modal-mark">S</div><span class="section-kicker">SECURE ACCESS PORTAL</span><h2 id="modalTitle">Қош келдіңіз</h2><p id="modalDescription">Аккаунтыңызға кіріңіз.</p>
+    <div class="modal-tabs"><button class="active" data-mode="login">Кіру</button><button data-mode="register">Тіркелу</button></div>
+    <form id="authForm"><label id="nameField" hidden>Аты-жөні<input name="name" placeholder="Мысалы, Аян Нұрлан"></label><label>Email<input name="email" type="email" placeholder="name@example.com" required></label><label>Құпиясөз<input name="password" type="password" placeholder="Кемінде 8 таңба" minlength="8" required></label><button class="btn btn-primary btn-large submit-btn" type="submit" id="authSubmit">Жүйеге кіру <span>↗</span></button><p class="form-feedback" id="authFeedback"></p></form>
+    <div class="modal-security">⌑ Құпиясөзіңіз bcrypt арқылы қорғалады</div>
+  </div></div>
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
