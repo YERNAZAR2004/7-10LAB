@@ -1,0 +1,189 @@
+[
+  {
+    "id": 1,
+    "flightNumber": "SF101",
+    "airline": "SkyFlight",
+    "from": "Алматы",
+    "to": "Астана",
+    "departureDate": "2027-02-02",
+    "departureTime": "10:30",
+    "price": 25000,
+    "classes": [
+      "Economy",
+      "Business"
+    ],
+    "services": [
+      "Багаж",
+      "Тамақ",
+      "Wi-Fi"
+    ],
+    "stops": []
+  },
+  {
+    "id": 2,
+    "flightNumber": "SF102",
+    "airline": "SkyFlight",
+    "from": "Қызылорда",
+    "to": "Түркістан",
+    "departureDate": "2027-02-04",
+    "departureTime": "12:00",
+    "price": 27000,
+    "classes": [
+      "Economy",
+      "Business"
+    ],
+    "services": [
+      "Багаж",
+      "Тамақ"
+    ],
+    "stops": []
+  },
+  {
+    "id": 3,
+    "flightNumber": "SF103",
+    "airline": "SkyFlight",
+    "from": "Шымкент",
+    "to": "Қызылорда",
+    "departureDate": "2027-02-06",
+    "departureTime": "15:40",
+    "price": 35000,
+    "classes": [
+      "Economy",
+      "Business"
+    ],
+    "services": [
+      "Багаж",
+      "Wi-Fi"
+    ],
+    "stops": []
+  },
+  {
+    "id": 4,
+    "flightNumber": "SF104",
+    "airline": "SkyFlight",
+    "from": "Астана",
+    "to": "Атырау",
+    "departureDate": "2027-02-08",
+    "departureTime": "18:20",
+    "price": 30000,
+    "classes": [
+      "Economy",
+      "Business"
+    ],
+    "services": [
+      "Багаж",
+      "Тамақ",
+      "Wi-Fi"
+    ],
+    "stops": []
+  },
+  {
+    "id": 5,
+    "flightNumber": "SF105",
+    "airline": "SkyFlight",
+    "from": "Өскемен",
+    "to": "Түркістан",
+    "departureDate": "2027-02-10",
+    "departureTime": "09:30",
+    "price": 27000,
+    "classes": [
+      "Economy",
+      "Business"
+    ],
+    "services": [
+      "Багаж",
+      "Wi-Fi"
+    ],
+    "stops": []
+  },
+  {
+    "id": 6,
+    "flightNumber": "SF106",
+    "airline": "SkyFlight",
+    "from": "Алматы",
+    "to": "Шымкент",
+    "departureDate": "2027-02-12",
+    "departureTime": "08:15",
+    "price": 28500,
+    "classes": [
+      "Economy",
+      "Business"
+    ],
+    "services": [
+      "Багаж"
+    ],
+    "stops": []
+  },
+  {
+    "id": 7,
+    "flightNumber": "SF107",
+    "airline": "SkyFlight",
+    "from": "Астана",
+    "to": "Алматы",
+    "departureDate": "2027-02-14",
+    "departureTime": "17:40",
+    "price": 31000,
+    "classes": [
+      "Economy",
+      "Business"
+    ],
+    "services": [
+      "Багаж"
+    ],
+    "stops": []
+  },
+  {
+    "id": 8,
+    "flightNumber": "SF108",
+    "airline": "SkyFlight",
+    "from": "Ақтау",
+    "to": "Алматы",
+    "departureDate": "2027-02-16",
+    "departureTime": "11:25",
+    "price": 42000,
+    "classes": [
+      "Economy",
+      "Business"
+    ],
+    "services": [
+      "Багаж"
+    ],
+    "stops": []
+  },
+  {
+    "id": 9,
+    "flightNumber": "SF109",
+    "airline": "SkyFlight",
+    "from": "Қарағанды",
+    "to": "Астана",
+    "departureDate": "2027-02-18",
+    "departureTime": "13:10",
+    "price": 22000,
+    "classes": [
+      "Economy",
+      "Business"
+    ],
+    "services": [
+      "Багаж"
+    ],
+    "stops": []
+  },
+  {
+    "id": 10,
+    "flightNumber": "SF110",
+    "airline": "SkyFlight",
+    "from": "Алматы",
+    "to": "Атырау",
+    "departureDate": "2027-02-20",
+    "departureTime": "07:50",
+    "price": 47500,
+    "classes": [
+      "Economy",
+      "Business"
+    ],
+    "services": [
+      "Багаж"
+    ],
+    "stops": []
+  }
+]

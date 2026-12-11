@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="kk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>
+        <%= flight.flight_number %> — SkyFlight
+    </title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/auth.js"></script>
+</head>
+
+<body>
+    <header class="nav"><a class="logo" href="/">✦ SKYFLIGHT <small>PREMIUM TRAVEL</small></a>
+        <nav><a href="/">Рейстер</a><a href="/bookings">Менің брондауларым</a></nav>
+    </header>
+    <main class="narrow"><a class="back" href="/">← Барлық рейстер</a><span class="eyebrow">FLIGHT DETAILS · <%=
+                flight.flight_number %></span>
+        <h1>Сапарыңызды <em>растаңыз.</em></h1>
+        <div class="detail-card"><span class="eyebrow">
+                <%= flight.airline %>
+            </span>
+            <div class="route big"><strong>
+                    <%= flight.origin %>
+                </strong><span class="line">✈</span><strong>
+                    <%= flight.destination %>
+                </strong></div>
+            <div class="details">
+                <div><span>Ұшу күні</span><b>
+                        <%= flight.departure_date %>
+                    </b></div>
+                <div><span>Уақыты</span><b>
+                        <%= flight.departure_time %>
+                    </b></div>
+                <div><span>Бос орын</span><b>
+                        <%= flight.seats %>
+                    </b></div>
+                <div><span>Бағасы</span><b>
+                        <%= Number(flight.price).toLocaleString('ru-RU') %> ₸
+                    </b></div>
+            </div>
+            <div class="extras">
+                <div class="extra" id="weatherBox"><span>Бару қаласындағы ауа райы</span><b>Жүктелуде…</b></div>
+                <div class="extra"><span>Бағасы басқа валютада
+                    <select id="currency"><option>USD</option><option>EUR</option><option>RUB</option><option>CNY</option><option>TRY</option></select></span><b id="priceBox">Жүктелуде…</b></div>
+            </div>
+        </div>
+        <div class="form-card"><span class="eyebrow">PASSENGER INFORMATION</span>
+            <h2>Жолаушы мәліметтері</h2>
+            <p class="muted" id="loginHint" hidden>Билетті брондау үшін <a href="/login?next=/flights/<%= flight.id %>">жүйеге кіріңіз</a>.</p>
+            <form id="bookingForm"><input type="hidden" name="flight_id" value="<%= flight.id %>"><label>Аты-жөні<input
+                        name="full_name" required minlength="2" placeholder="Аружан Ермекова"></label><label>Email<input
+                        type="email" name="email" required placeholder="name@example.com"></label><label>Құжат
+                    нөмірі<input name="passport_number" required minlength="4"
+                        placeholder="N12345678"></label><label>Телефон<input name="phone"
+                        placeholder="+7 777 123 45 67"></label><button type="submit" <%=flight.seats===0?'disabled':''
+                    %>>Брондауды растау →</button>
+                <p id="message" role="status"></p>
+            </form>
+        </div>
+    </main>
+    <footer>© 2026 SkyFlight · Travel beautifully.</footer>
+    <script>
+        const flightId = <%= flight.id %>;
+        if (!Auth.token) document.getElementById('loginHint').hidden = false;
+        // Сыртқы API: ауа райы (Open-Meteo)
+        api('/api/flights/' + flightId + '/weather')
+            .then(d => { document.querySelector('#weatherBox b').textContent = d.weather.temperature + '°C · ' + d.weather.description + ' · жел ' + d.weather.wind_speed + ' км/сағ'; })
+            .catch(e => { document.querySelector('#weatherBox b').textContent = e.message; });
+        // Сыртқы API: валюта бағамы (ExchangeRate-API)
+        const cur = document.getElementById('currency');
+        const loadPrice = () => api('/api/flights/' + flightId + '/price?currency=' + cur.value)
+            .then(d => { document.getElementById('priceBox').textContent = '≈ ' + d.converted.toLocaleString('ru-RU') + ' ' + d.currency; })
+            .catch(e => { document.getElementById('priceBox').textContent = e.message; });
+        cur.addEventListener('change', loadPrice); loadPrice();
+
+        document.getElementById('bookingForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            const form = e.target; const message = document.getElementById('message');
+            if (!Auth.token) { location.href = '/login?next=/flights/' + flightId; return; }
+            const data = Object.fromEntries(new FormData(form)); data.flight_id = Number(data.flight_id);
+            try {
+                const result = await api('/api/bookings', { method: 'POST', body: JSON.stringify(data) });
+                message.className = 'success'; message.textContent = '✓ Брондау расталды! Коды: ' + result.booking_code; form.reset();
+            } catch (err) {
+                message.className = 'error'; message.textContent = err.message;
+                if (err.status === 401) location.href = '/login?next=/flights/' + flightId;
+            }
+        });
+    </script>
+</body>
+
+</html>

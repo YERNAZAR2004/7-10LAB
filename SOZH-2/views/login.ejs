@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Кіру — SkyFlight</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/auth.js"></script>
+</head>
+<body>
+  <header class="nav"><a class="logo" href="/">✦ SKYFLIGHT <small>PREMIUM TRAVEL</small></a>
+    <nav><a href="/">Рейстер</a><a href="/bookings">Менің брондауларым</a></nav>
+  </header>
+
+  <main class="auth-page">
+    <section class="auth-card">
+      <span class="eyebrow">SKYFLIGHT ACCOUNT</span>
+      <h1 class="auth-title" id="authTitle">Қош <em>келдіңіз.</em></h1>
+      <p class="muted" id="authSub">Билет брондау үшін аккаунтыңызға кіріңіз.</p>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-tab="login" role="tab">Кіру</button>
+        <button type="button" class="auth-tab" data-tab="register" role="tab">Тіркелу</button>
+      </div>
+
+      <!-- КІРУ -->
+      <form id="loginForm" class="auth-form" novalidate>
+        <label>Email
+          <input type="email" name="email" autocomplete="email" placeholder="name@example.com" required>
+        </label>
+        <label>Құпиясөз
+          <span class="pw-wrap">
+            <input type="password" name="password" autocomplete="current-password" placeholder="••••••••" required>
+            <button type="button" class="pw-toggle" aria-label="Құпиясөзді көрсету"></button>
+          </span>
+        </label>
+        <p class="auth-msg" role="status"></p>
+        <button type="submit" class="auth-submit">Кіру →</button>
+        <p class="auth-switch">Аккаунтыңыз жоқ па? <a href="#" data-go="register">Тіркеліңіз</a></p>
+      </form>
+
+      <!-- ТІРКЕЛУ -->
+      <form id="registerForm" class="auth-form" hidden novalidate>
+        <label>Аты-жөні
+          <input name="full_name" autocomplete="name" placeholder="Аружан Ермекова" required minlength="2">
+        </label>
+        <label>Email
+          <input type="email" name="email" autocomplete="email" placeholder="name@example.com" required>
+        </label>
+        <label>Құпиясөз
+          <span class="pw-wrap">
+            <input type="password" name="password" autocomplete="new-password" placeholder="Кемінде 6 таңба" required minlength="6">
+            <button type="button" class="pw-toggle" aria-label="Құпиясөзді көрсету"></button>
+          </span>
+          <span class="pw-meter"><i></i></span>
+          <span class="pw-hint">Кемінде 6 таңба. Сан мен бас әріп қосылса, күштірек болады.</span>
+        </label>
+        <label>Құпиясөзді қайталаңыз
+          <span class="pw-wrap">
+            <input type="password" name="password2" autocomplete="new-password" placeholder="••••••••" required>
+            <button type="button" class="pw-toggle" aria-label="Құпиясөзді көрсету"></button>
+          </span>
+        </label>
+        <p class="auth-msg" role="status"></p>
+        <button type="submit" class="auth-submit">Тіркелу →</button>
+        <p class="auth-switch">Аккаунтыңыз бар ма? <a href="#" data-go="login">Кіріңіз</a></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>© 2026 SkyFlight · Travel beautifully.</footer>
+
+  <script>
+    const EYE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const EYE_OFF = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-7 0-11-7-11-7a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+    // Көз белгісі: құпиясөзді көрсету / жасыру
+    document.querySelectorAll('.pw-toggle').forEach(btn => {
+      const input = btn.previousElementSibling;
+      btn.innerHTML = EYE;
+      btn.addEventListener('click', () => {
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.innerHTML = show ? EYE_OFF : EYE;
+        btn.setAttribute('aria-label', show ? 'Құпиясөзді жасыру' : 'Құпиясөзді көрсету');
+        input.focus();
+      });
+    });
+
+    // Қойындылар: Кіру / Тіркелу
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    function showTab(tab) {
+      const isLogin = tab === 'login';
+      loginForm.hidden = !isLogin; registerForm.hidden = isLogin;
+      document.querySelectorAll('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+      document.getElementById('authTitle').innerHTML = isLogin ? 'Қош <em>келдіңіз.</em>' : 'Аккаунт <em>ашыңыз.</em>';
+      document.getElementById('authSub').textContent = isLogin ? 'Билет брондау үшін аккаунтыңызға кіріңіз.' : 'Тіркелгеннен кейін билет брондай аласыз.';
+      document.querySelectorAll('.auth-msg').forEach(m => { m.textContent = ''; m.className = 'auth-msg'; });
+      history.replaceState(null, '', '#' + tab);
+    }
+    document.querySelectorAll('.auth-tab').forEach(t => t.addEventListener('click', () => showTab(t.dataset.tab)));
+    document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); showTab(a.dataset.go); }));
+    if (location.hash === '#register') showTab('register');
+
+    // Құпиясөз күшін көрсету
+    const pw = registerForm.elements.password;
+    const meter = registerForm.querySelector('.pw-meter i');
+    pw.addEventListener('input', () => {
+      const v = pw.value; let s = 0;
+      if (v.length >= 6) s++; if (v.length >= 10) s++;
+      if (/[A-ZА-ЯӘҒҚҢӨҰҮҺІ]/.test(v) && /[a-zа-яәғқңөұүһі]/.test(v)) s++;
+      if (/\d/.test(v)) s++; if (/[^\w\s]/.test(v)) s++;
+      const lvl = Math.min(s, 4);
+      meter.style.width = (v ? Math.max(lvl, 1) * 25 : 0) + '%';
+      meter.style.background = ['#c0392b', '#c0392b', '#d4a017', '#3c9a5f', '#2e7d4f'][lvl];
+    });
+
+    const next = new URLSearchParams(location.search).get('next') || '/';
+    const safeNext = next.startsWith('/') && !next.startsWith('//') ? next : '/';
+
+    async function handle(form, url, check) {
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const msg = form.querySelector('.auth-msg');
+        const btn = form.querySelector('.auth-submit');
+        msg.className = 'auth-msg'; msg.textContent = '';
+        const data = Object.fromEntries(new FormData(form));
+        const problem = check(data);
+        if (problem) { msg.classList.add('error'); msg.textContent = problem; return; }
+        delete data.password2;
+        btn.disabled = true;
+        try {
+          const res = await api(url, { method: 'POST', body: JSON.stringify(data) });
+          Auth.save(res.token, res.user);
+          msg.classList.add('success'); msg.textContent = '✓ ' + res.message;
+          setTimeout(() => location.href = res.user.role === 'admin' && safeNext === '/' ? '/admin' : safeNext, 500);
+        } catch (err) {
+          msg.classList.add('error'); msg.textContent = err.message; btn.disabled = false;
+        }
+      });
+    }
+    const emailOk = v => /^\S+@\S+\.\S+$/.test(v || '');
+    handle(loginForm, '/auth/login', d => {
+      if (!emailOk(d.email)) return 'Email дұрыс емес';
+      if (!d.password) return 'Құпиясөзді енгізіңіз';
+    });
+    handle(registerForm, '/auth/register', d => {
+      if (!d.full_name || d.full_name.trim().length < 2) return 'Аты-жөніңізді енгізіңіз';
+      if (!emailOk(d.email)) return 'Email дұрыс емес';
+      if ((d.password || '').length < 6) return 'Құпиясөз кемінде 6 таңба болуы керек';
+      if (d.password !== d.password2) return 'Құпиясөздер сәйкес келмейді';
+    });
+  </script>
+</body>
+</html>

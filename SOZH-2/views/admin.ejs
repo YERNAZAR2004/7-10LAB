@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin панель — SkyFlight</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/auth.js"></script>
+</head>
+<body>
+  <header class="nav"><a class="logo" href="/">✦ SKYFLIGHT <small>PREMIUM TRAVEL</small></a>
+    <nav><a href="/">Рейстер</a><a href="/bookings">Менің брондауларым</a></nav>
+  </header>
+
+  <main class="admin-page">
+    <span class="eyebrow">ADMIN PANEL</span>
+    <h1 class="auth-title">Басқару <em>панелі.</em></h1>
+    <div id="denied" class="empty" hidden></div>
+
+    <div id="adminContent" hidden>
+      <div class="admin-stats" id="stats"></div>
+
+      <!-- Рейс қосу / өзгерту -->
+      <section class="form-card admin-card">
+        <span class="eyebrow" id="formEyebrow">NEW FLIGHT</span>
+        <h2 id="formTitle">Жаңа рейс қосу</h2>
+        <form id="flightForm" class="admin-form">
+          <input type="hidden" name="id">
+          <label>Рейс нөмірі<input name="flight_number" required placeholder="SF500"></label>
+          <label>Қайдан<input name="origin" required list="cities" placeholder="Алматы"></label>
+          <label>Қайда<input name="destination" required list="cities" placeholder="Астана"></label>
+          <label>Ұшу күні<input type="date" name="departure_date" required></label>
+          <label>Уақыты<input type="time" name="departure_time" required></label>
+          <label>Бағасы (₸)<input type="number" name="price" min="1" step="1" required placeholder="30000"></label>
+          <label>Орын саны<input type="number" name="seats" min="0" step="1" value="60" required></label>
+          <div class="admin-actions">
+            <button type="button" class="outline" id="cancelEdit" hidden>Бас тарту</button>
+            <button type="submit" id="submitBtn">Рейсті қосу →</button>
+          </div>
+          <p id="formMsg" class="admin-msg" role="status"></p>
+        </form>
+        <datalist id="cities">
+          <option>Алматы</option><option>Астана</option><option>Атырау</option><option>Ақтау</option><option>Түркістан</option>
+          <option>Шымкент</option><option>Қарағанды</option><option>Қызылорда</option><option>Өскемен</option>
+        </datalist>
+      </section>
+
+      <!-- Рейстер тізімі -->
+      <section class="admin-section">
+        <div class="section-heading"><div><span class="eyebrow">ALL FLIGHTS</span><h2>Рейстер</h2></div><span class="muted" id="flightCount"></span></div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Нөмірі</th><th>Бағыт</th><th>Күні</th><th>Уақыты</th><th>Бағасы</th><th>Орын</th><th></th></tr></thead>
+            <tbody id="flightRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Пайдаланушылар -->
+      <section class="admin-section">
+        <div class="section-heading"><div><span class="eyebrow">USERS & ROLES</span><h2>Пайдаланушылар</h2></div><span class="muted" id="userCount"></span></div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>ID</th><th>Аты-жөні</th><th>Email</th><th>Рөлі</th><th></th></tr></thead>
+            <tbody id="userRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>© 2026 SkyFlight · Travel beautifully.</footer>
+
+  <script>
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const money = n => Number(n).toLocaleString('ru-RU') + ' ₸';
+    const form = document.getElementById('flightForm');
+    const formMsg = document.getElementById('formMsg');
+    let flights = [];
+
+    function deny(html) {
+      const d = document.getElementById('denied'); d.hidden = false; d.innerHTML = html;
+    }
+
+    async function init() {
+      if (!Auth.token) return deny('Бұл бетті көру үшін <a href="/login?next=/admin">Admin ретінде кіріңіз</a>.');
+      if (Auth.user?.role !== 'admin') return deny('403 — Рұқсат жоқ. Бұл бет тек Admin рөліне арналған.');
+      document.getElementById('adminContent').hidden = false;
+      form.elements.departure_date.min = new Date().toISOString().slice(0, 10);
+      await Promise.all([loadFlights(), loadUsers()]);
+    }
+
+    async function loadFlights() {
+      try {
+        flights = await api('/api/flights');
+        const bookings = await api('/api/bookings');
+        document.getElementById('flightCount').textContent = flights.length + ' рейс';
+        const active = bookings.filter(b => b.status === 'Confirmed');
+        document.getElementById('stats').innerHTML = [
+          ['Рейстер', flights.length],
+          ['Брондаулар', bookings.length],
+          ['Расталған', active.length],
+          ['Табыс', money(active.reduce((s, b) => s + b.total_price, 0))]
+        ].map(([k, v]) => `<div class="stat"><span>${k}</span><b>${v}</b></div>`).join('');
+        document.getElementById('flightRows').innerHTML = flights.map(f => `
+          <tr>
+            <td><b>${esc(f.flight_number)}</b></td>
+            <td>${esc(f.origin)} → ${esc(f.destination)}</td>
+            <td>${esc(f.departure_date)}</td>
+            <td>${esc(f.departure_time)}</td>
+            <td>${money(f.price)}</td>
+            <td>${f.seats}</td>
+            <td class="row-actions">
+              <button type="button" class="outline sm" data-edit="${f.id}">Өзгерту</button>
+              <button type="button" class="outline sm danger" data-del="${f.id}">Жою</button>
+            </td>
+          </tr>`).join('');
+      } catch (e) { if (e.status === 401) deny('Сессия мерзімі өтті. <a href="/login?next=/admin">Қайта кіріңіз</a>.'); }
+    }
+
+    async function loadUsers() {
+      const users = await api('/api/users');
+      document.getElementById('userCount').textContent = users.length + ' пайдаланушы';
+      const me = Auth.user?.id;
+      document.getElementById('userRows').innerHTML = users.map(u => `
+        <tr>
+          <td>${u.id}</td>
+          <td>${esc(u.full_name)}</td>
+          <td>${esc(u.email)}</td>
+          <td><span class="role ${u.role}">${u.role === 'admin' ? 'Admin' : 'User'}</span></td>
+          <td class="row-actions">${u.id === me ? '<span class="muted">Сіз</span>' :
+            `<button type="button" class="outline sm" data-role="${u.id}" data-to="${u.role === 'admin' ? 'user' : 'admin'}">${u.role === 'admin' ? 'User ету' : 'Admin ету'}</button>`}</td>
+        </tr>`).join('');
+    }
+
+    function resetForm() {
+      form.reset(); form.elements.id.value = ''; form.elements.seats.value = 60;
+      document.getElementById('formTitle').textContent = 'Жаңа рейс қосу';
+      document.getElementById('formEyebrow').textContent = 'NEW FLIGHT';
+      document.getElementById('submitBtn').textContent = 'Рейсті қосу →';
+      document.getElementById('cancelEdit').hidden = true;
+    }
+    document.getElementById('cancelEdit').addEventListener('click', () => { resetForm(); formMsg.textContent = ''; });
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      const id = data.id; delete data.id;
+      data.price = Number(data.price); data.seats = Number(data.seats);
+      formMsg.className = 'admin-msg'; formMsg.textContent = '';
+      try {
+        const f = await api(id ? '/api/flights/' + id : '/api/flights', { method: id ? 'PUT' : 'POST', body: JSON.stringify(data) });
+        formMsg.classList.add('success');
+        formMsg.textContent = id ? '✓ ' + f.flight_number + ' рейсі жаңартылды' : '✓ ' + f.flight_number + ' рейсі қосылды';
+        resetForm(); loadFlights();
+      } catch (err) { formMsg.classList.add('error'); formMsg.textContent = err.message; }
+    });
+
+    document.getElementById('flightRows').addEventListener('click', async e => {
+      const edit = e.target.closest('[data-edit]'), del = e.target.closest('[data-del]');
+      if (edit) {
+        const f = flights.find(x => x.id == edit.dataset.edit);
+        for (const k of ['id', 'flight_number', 'origin', 'destination', 'departure_date', 'departure_time', 'price', 'seats']) form.elements[k].value = f[k];
+        document.getElementById('formTitle').textContent = f.flight_number + ' рейсін өзгерту';
+        document.getElementById('formEyebrow').textContent = 'EDIT FLIGHT';
+        document.getElementById('submitBtn').textContent = 'Сақтау →';
+        document.getElementById('cancelEdit').hidden = false;
+        formMsg.textContent = '';
+        form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      if (del) {
+        if (!confirm('Рейсті жоясыз ба?')) return;
+        try { await api('/api/flights/' + del.dataset.del, { method: 'DELETE' }); loadFlights(); }
+        catch (err) { alert(err.message); }
+      }
+    });
+
+    document.getElementById('userRows').addEventListener('click', async e => {
+      const b = e.target.closest('[data-role]'); if (!b) return;
+      if (!confirm('Рөлді ' + b.dataset.to + ' етіп өзгертесіз бе?')) return;
+      try { await api('/api/users/' + b.dataset.role + '/role', { method: 'PATCH', body: JSON.stringify({ role: b.dataset.to }) }); loadUsers(); }
+      catch (err) { alert(err.message); }
+    });
+
+    init();
+  </script>
+</body>
+</html>

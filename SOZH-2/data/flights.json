@@ -1,0 +1,6 @@
+[
+ {"id":1,"from":"Алматы","to":"Астана","date":"2026-11-12","time":"09:30","price":28500,"seats":42,"airline":"SkyFlight"},
+ {"id":2,"from":"Астана","to":"Шымкент","date":"2026-11-14","time":"13:45","price":32000,"seats":28,"airline":"SkyFlight"},
+ {"id":3,"from":"Алматы","to":"Ақтау","date":"2026-11-17","time":"18:20","price":47500,"seats":35,"airline":"SkyFlight"},
+ {"id":4,"from":"Шымкент","to":"Алматы","date":"2026-11-19","time":"07:10","price":24900,"seats":51,"airline":"SkyFlight"}
+]

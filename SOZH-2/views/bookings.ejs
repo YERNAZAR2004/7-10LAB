@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Брондаулар — SkyFlight</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/auth.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="/">✦ SKYFLIGHT <small>PREMIUM TRAVEL</small></a>
+    <nav><a href="/">Рейстер</a><a href="/bookings">Менің брондауларым</a></nav>
+  </header>
+
+  <main class="narrow">
+    <span class="eyebrow">BOOKING MANAGEMENT</span>
+    <h1>Брондаулар <em>тізімі.</em></h1>
+    <p class="muted" id="hint"></p>
+    <div class="flights" id="list"></div>
+  </main>
+
+  <footer>© 2026 SkyFlight · Travel beautifully.</footer>
+
+  <dialog id="editDialog" class="edit-dialog">
+    <form id="editForm" class="edit-form">
+      <h2>Брондау мәліметтерін өзгерту</h2>
+      <input type="hidden" name="id">
+      <label>Аты-жөні<input name="full_name" required minlength="2"></label>
+      <label>Email<input name="email" type="email" required></label>
+      <label>Құжат нөмірі<input name="passport_number" required minlength="4"></label>
+      <label>Телефон<input name="phone"></label>
+      <p id="editMessage" role="status" class="error"></p>
+      <div class="dialog-actions">
+        <button type="button" class="outline" id="closeEdit">Жабу</button>
+        <button type="submit">Сақтау</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    const list = document.getElementById('list');
+    const hint = document.getElementById('hint');
+    const editDialog = document.getElementById('editDialog');
+    const editForm = document.getElementById('editForm');
+    const editMessage = document.getElementById('editMessage');
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    async function load() {
+      if (!Auth.token) {
+        list.innerHTML = '<div class="empty">Брондауларды көру үшін <a href="/login?next=/bookings">жүйеге кіріңіз</a>.</div>';
+        return;
+      }
+      const isAdmin = Auth.user?.role === 'admin';
+      hint.textContent = isAdmin ? 'Admin режимі: барлық пайдаланушылардың брондаулары көрсетілген.' : 'Сіз тек өз брондауларыңызды көресіз.';
+      try {
+        const bookings = await api('/api/bookings');
+        if (!bookings.length) { list.innerHTML = '<div class="empty">Әзірге брондау жоқ. <a href="/">Рейс таңдау</a></div>'; return; }
+        list.innerHTML = bookings.map(b => `
+          <article class="flight-card">
+            <div>
+              <span class="eyebrow">${esc(b.booking_code)} · ${esc(b.flight_number)}</span>
+              <h3>${esc(b.origin)} → ${esc(b.destination)}</h3>
+              <div class="muted">${esc(b.full_name)} · ${b.status === 'Confirmed' ? 'Расталған' : 'Болдырылмаған'}${isAdmin ? ' · user #' + esc(b.user_id ?? '—') : ''}</div>
+            </div>
+            <div class="price">
+              <strong>${Number(b.total_price).toLocaleString('ru-RU')} ₸</strong>
+              <button type="button" class="outline" data-act="edit" data-id="${b.id}">Өзгерту</button>
+              ${b.status === 'Confirmed' ? `<button type="button" class="outline" data-act="cancel" data-id="${b.id}">Болдырмау</button>` : ''}
+              ${isAdmin ? `<button type="button" class="outline" data-act="delete" data-id="${b.id}">Жою</button>` : ''}
+            </div>
+          </article>`).join('');
+      } catch (e) {
+        list.innerHTML = '<div class="empty">' + esc(e.message) + (e.status === 401 ? ' <a href="/login?next=/bookings">Қайта кіру</a>' : '') + '</div>';
+      }
+    }
+
+    list.addEventListener('click', async e => {
+      const btn = e.target.closest('button[data-act]'); if (!btn) return;
+      const id = btn.dataset.id;
+      try {
+        if (btn.dataset.act === 'cancel') {
+          if (!confirm('Брондауды болдырмайсыз ба?')) return;
+          await api('/api/bookings/' + id + '/cancel', { method: 'PATCH' });
+          load();
+        } else if (btn.dataset.act === 'delete') {
+          if (!confirm('Брондауды біржола жоясыз ба?')) return;
+          await api('/api/bookings/' + id, { method: 'DELETE' });
+          load();
+        } else {
+          const b = await api('/api/bookings/' + id);
+          for (const f of ['id', 'full_name', 'email', 'passport_number', 'phone']) editForm.elements[f].value = b[f] ?? '';
+          editMessage.textContent = '';
+          editDialog.showModal();
+        }
+      } catch (err) { alert(err.message); }
+    });
+
+    document.getElementById('closeEdit').addEventListener('click', () => editDialog.close());
+    editForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const values = Object.fromEntries(new FormData(editForm));
+      const id = values.id; delete values.id;
+      try {
+        await api('/api/bookings/' + id, { method: 'PUT', body: JSON.stringify(values) });
+        editDialog.close(); load();
+      } catch (err) { editMessage.textContent = err.message; }
+    });
+
+    load();
+  </script>
+</body>
+</html>
