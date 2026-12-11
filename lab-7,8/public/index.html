@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <title>DataHub — Деректерді басқару</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview"><span class="brand-mark">D</span><span>data<span class="brand-light">hub</span><small>DATABASE STUDIO</small></span></a>
+      <div class="side-label">ЖҰМЫС КЕҢІСТІГІ</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">▦</span> Шолу</button>
+        <button class="nav-item" data-view="mongo"><span class="nav-icon mongo-dot">●</span> MongoDB жазбалары <span class="nav-count">01</span></button>
+        <button class="nav-item" data-view="mysql"><span class="nav-icon mysql-dot">▤</span> MySQL тапсырмалары <span class="nav-count">02</span></button>
+        <button class="nav-item" data-view="sequelize"><span class="nav-icon orm-dot">◈</span> Sequelize ORM <span class="nav-count">03</span></button>
+        <button class="nav-item" data-view="validation"><span class="nav-icon">✓</span> Валидация және қателер <span class="nav-count">04</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection-card"><div class="connection-heading"><span class="pulse"></span> Жүйе күйі</div><div class="connection-row"><span>MongoDB</span><b id="mongoStatus">Тексерілуде</b></div><div class="connection-row"><span>MySQL</span><b id="mysqlStatus">Тексерілуде</b></div></div>
+        <div class="profile"><div class="avatar">DH</div><div><b>DataHub Admin</b><small>Зертханалық жұмыс №7–8</small></div><span class="profile-menu">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><button class="mobile-menu" id="mobileMenu">☰</button><div class="breadcrumb">Жұмыс кеңістігі <span>/</span> <b id="crumb">Шолу</b></div><div class="top-actions"><span class="live-indicator"><i></i> LIVE</span><button class="icon-button" id="refreshBtn" title="Жаңарту">↻</button><div class="top-avatar">A</div></div></header>
+      <div class="content-wrap">
+        <section class="view active" id="view-overview">
+          <div class="page-heading"><div><div class="eyebrow">DATA MANAGEMENT PLATFORM</div><h1>Қайырлы күн! <span class="wave">✦</span></h1><p>Деректер қорларыңызды бір кеңістіктен басқарыңыз.</p></div><div class="date-chip"><span>◷</span><span id="today">Бүгін</span></div></div>
+          <div class="hero-panel"><div class="hero-copy"><div class="hero-tag"><span></span> DATABASE OVERVIEW</div><h2>Деректер — сіздің<br><em>басты ресурсыңыз.</em></h2><p>MongoDB, MySQL және Sequelize технологияларын бір интерфейсте бақылаңыз және басқарыңыз.</p><button class="primary-button" data-go="mongo">Жұмысты бастау <span>→</span></button></div><div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="database-stack"><div class="stack-top">DATA</div><div class="stack-layer layer-a"></div><div class="stack-layer layer-b"></div><div class="stack-layer layer-c"></div><div class="stack-base"></div></div><div class="float-chip chip-mongo">● MongoDB</div><div class="float-chip chip-mysql">▤ MySQL</div><div class="float-chip chip-orm">◈ ORM</div></div></div>
+          <div class="section-title"><div><h3>Деректер қорының көрсеткіштері</h3><p>Нақты уақыттағы жазбалар статистикасы</p></div><span class="updated-label"><i></i> Автоматты жаңарту</span></div>
+          <div class="stats-grid"><article class="stat-card"><div class="stat-top"><span class="stat-icon purple">◉</span><span class="stat-trend">MONGODB</span></div><div class="stat-value" id="noteTotal">—</div><div class="stat-name">MongoDB құжаттары</div><div class="stat-foot">Жазбалар коллекциясы <span>↗</span></div></article><article class="stat-card"><div class="stat-top"><span class="stat-icon blue">▤</span><span class="stat-trend">MYSQL</span></div><div class="stat-value" id="sqlTotal">—</div><div class="stat-name">MySQL тапсырмалары</div><div class="stat-foot">Реляциялық кесте <span>↗</span></div></article><article class="stat-card"><div class="stat-top"><span class="stat-icon green">◈</span><span class="stat-trend">SEQUELIZE</span></div><div class="stat-value" id="categoryTotal">—</div><div class="stat-name">Тапсырма санаттары</div><div class="stat-foot">Байланысқан модельдер <span>↗</span></div></article><article class="stat-card"><div class="stat-top"><span class="stat-icon orange">✓</span><span class="stat-trend">SYSTEM</span></div><div class="stat-value" id="completedTotal">—</div><div class="stat-name">Аяқталған тапсырмалар</div><div class="stat-foot">Орындалу көрсеткіші <span>↗</span></div></article></div>
+          <div class="overview-grid"><section class="panel recent-panel"><div class="panel-heading"><div><h3>Соңғы MongoDB жазбалары</h3><p>Соңғы қосылған құжаттар</p></div><button class="text-button" data-go="mongo">Барлығын көру →</button></div><div id="recentNotes" class="recent-list"><div class="empty-state">Деректер жүктелуде...</div></div></section><section class="panel tech-panel"><div class="panel-heading"><div><h3>Қолданылатын технологиялар</h3><p>Зертханалық жұмыстың стегі</p></div></div><div class="tech-row"><div class="tech-logo mongo-logo">M</div><div><b>MongoDB</b><small>NoSQL құжаттық деректер қоры</small></div><span class="tech-check">✓</span></div><div class="tech-row"><div class="tech-logo mysql-logo">▤</div><div><b>MySQL</b><small>Реляциялық деректер қоры</small></div><span class="tech-check">✓</span></div><div class="tech-row"><div class="tech-logo orm-logo">◈</div><div><b>Sequelize</b><small>Node.js ORM кітапханасы</small></div><span class="tech-check">✓</span></div><div class="tech-row"><div class="tech-logo node-logo">JS</div><div><b>Node.js + Express</b><small>Серверлік платформа және API</small></div><span class="tech-check">✓</span></div></section></div>
+        </section>
+
+        <section class="view" id="view-mongo">
+          <div class="page-heading"><div><div class="eyebrow">CHAPTER 06 / NOSQL DATABASE</div><h1>MongoDB <span class="heading-muted">құжаттары</span></h1><p>Құжаттарды қосу, оқу, жаңарту және жою (CRUD).</p></div><button class="primary-button" id="addNoteBtn">＋ Жаңа жазба</button></div>
+          <div class="info-strip mongo-strip"><span class="info-symbol">M</span><div><b>MongoDB + Mongoose</b><small>Құжаттық деректер қорымен байланыс және схема негізінде деректерді басқару.</small></div><span class="connection-pill" id="mongoPill">● Байланыс тексерілуде</span></div>
+          <div class="toolbar"><div class="search-box"><span>⌕</span><input id="noteSearch" placeholder="Жазбалардан іздеу..." /></div><select id="noteCategory"><option value="">Барлық санаттар</option></select><select id="notePriority"><option value="">Барлық басымдық</option><option>Жоғары</option><option>Орташа</option><option>Төмен</option></select></div>
+          <div class="panel table-panel"><div class="panel-heading"><div><h3>Жазбалар коллекциясы</h3><p id="noteCountLabel">0 жазба</p></div><span class="collection-label">COLLECTION: NOTES</span></div><div class="table-scroll"><table><thead><tr><th>ТАҚЫРЫП</th><th>САНАТ</th><th>БАСЫМДЫҚ</th><th>КҮЙІ</th><th>ҚҰРЫЛҒАН КҮНІ</th><th></th></tr></thead><tbody id="notesTable"><tr><td colspan="6" class="empty-state">Жүктелуде...</td></tr></tbody></table></div></div>
+        </section>
+
+        <section class="view" id="view-mysql">
+          <div class="page-heading"><div><div class="eyebrow">CHAPTER 07 / RELATIONAL DATABASE</div><h1>MySQL <span class="heading-muted">тапсырмалары</span></h1><p>SQL сұраныстары және mysql2 Promise API арқылы деректерді басқару.</p></div><button class="primary-button" id="addSqlBtn">＋ Тапсырма қосу</button></div>
+          <div class="info-strip mysql-strip"><span class="info-symbol">▤</span><div><b>MySQL + mysql2/promise</b><small>Prepared statements, async/await және Connection Pool.</small></div><span class="connection-pill" id="mysqlPill">● Байланыс тексерілуде</span></div>
+          <div class="sql-feature-grid"><div class="mini-feature"><span>01</span><b>createConnection / pool</b><small>Деректер қорына тұрақты қосылу</small></div><div class="mini-feature"><span>02</span><b>Promise API</b><small>Асинхронды SQL сұраныстары</small></div><div class="mini-feature"><span>03</span><b>CRUD + Express</b><small>REST API арқылы басқару</small></div></div>
+          <div class="panel table-panel"><div class="panel-heading"><div><h3>MySQL тапсырмалар кестесі</h3><p id="sqlCountLabel">Реляциялық деректер</p></div><span class="collection-label">TABLE: TASKS</span></div><div class="table-scroll"><table><thead><tr><th>ID</th><th>ТАПСЫРМА</th><th>САНАТ</th><th>КҮЙІ</th><th>МЕРЗІМІ</th><th></th></tr></thead><tbody id="sqlTable"><tr><td colspan="6" class="empty-state">Жүктелуде...</td></tr></tbody></table></div></div>
+        </section>
+
+        <section class="view" id="view-sequelize">
+          <div class="page-heading"><div><div class="eyebrow">CHAPTER 08 / OBJECT RELATIONAL MAPPING</div><h1>Sequelize <span class="heading-muted">ORM</span></h1><p>Модельдер, сұраныстар және кестелер арасындағы байланыстар.</p></div><button class="primary-button" id="addOrmBtn">＋ Модель қосу</button></div>
+          <div class="info-strip orm-strip"><span class="info-symbol">◈</span><div><b>Sequelize ORM</b><small>JavaScript объектілері арқылы MySQL кестелерімен жұмыс істеу.</small></div><span class="connection-pill" id="ormPill">● Дайын</span></div>
+          <div class="relation-grid"><div class="relation-card"><span class="relation-type">ONE-TO-MANY</span><div class="relation-visual"><div class="entity">Category</div><span>1 ───── *</span><div class="entity">Task</div></div><p>Бір санатқа бірнеше тапсырма тиесілі бола алады.</p></div><div class="relation-card"><span class="relation-type">MANY-TO-MANY</span><div class="relation-visual"><div class="entity">Task</div><span>* ───── * </span><div class="entity">Tag</div></div><p>Тапсырмада бірнеше тег, тегте бірнеше тапсырма болады.</p></div><div class="relation-card"><span class="relation-type">ONE-TO-ONE</span><div class="relation-visual"><div class="entity">User</div><span>1 ───── 1</span><div class="entity muted-entity">Profile*</div></div><p>Бір пайдаланушыға бір профиль сәйкестенеді. *Қатынас үлгісі ретінде.</p></div></div>
+          <div class="panel table-panel"><div class="panel-heading"><div><h3>Sequelize модельдері</h3><p id="ormCountLabel">Байланысқан тапсырмалар</p></div><span class="collection-label">MODEL: TASK + CATEGORY + TAG</span></div><div class="table-scroll"><table><thead><tr><th>ТАПСЫРМА</th><th>САНАТ</th><th>ТЕГТЕР</th><th>КҮЙІ</th><th>МЕРЗІМІ</th><th></th></tr></thead><tbody id="ormTable"><tr><td colspan="6" class="empty-state">Жүктелуде...</td></tr></tbody></table></div></div>
+        </section>
+        <section class="view" id="view-validation">
+          <div class="page-heading"><div><div class="eyebrow">LAB 08 / VALIDATION & ERROR HANDLING</div><h1>Валидация <span class="heading-muted">және қателер</span></h1><p>Модельдерге енгізілетін деректерді тексеру және HTTP қателерін бірыңғай өңдеу.</p></div><span class="connection-pill">● Қорғаныс белсенді</span></div>
+          <div class="validation-summary"><div><span class="stat-icon purple">✓</span><b>Серверлік валидация</b><small>Міндетті өрістер, ұзындық, тип, күн, санат, күй және тегтер тексеріледі.</small></div><div><span class="stat-icon blue">↯</span><b>Бірыңғай Error Handler</b><small>Қателер бір форматта JSON жауаппен және HTTP статусымен қайтарылады.</small></div><div><span class="stat-icon green">⏱</span><b>Rate limiting</b><small>API-ға минутына 120 сұраныс шегі қойылған.</small></div></div>
+          <div class="panel table-panel error-catalog"><div class="panel-heading"><div><h3>HTTP қателер каталогы</h3><p>Кодты басып, оның бизнес-қате ретінде өңделуін тексеріңіз.</p></div><span class="collection-label">9 STATUS CODES</span></div>
+            <div class="error-grid">
+              <button class="error-card" data-error="400"><b>400</b><span>Bad Request</span><small>Қате сұраныс немесе дерек форматы</small></button><button class="error-card" data-error="401"><b>401</b><span>Unauthorized</span><small>Аутентификация қажет</small></button><button class="error-card" data-error="403"><b>403</b><span>Forbidden</span><small>Ресурсқа рұқсат жоқ</small></button><button class="error-card" data-error="404"><b>404</b><span>Not Found</span><small>Жазба немесе маршрут табылмады</small></button><button class="error-card" data-error="409"><b>409</b><span>Conflict</span><small>Қайталанатын дерек / қайшылық</small></button><button class="error-card" data-error="422"><b>422</b><span>Unprocessable Content</span><small>Бизнес-валидациядан өтпеді</small></button><button class="error-card" data-error="429"><b>429</b><span>Too Many Requests</span><small>Сұраныс лимиті асып кетті</small></button><button class="error-card" data-error="500"><b>500</b><span>Internal Server Error</span><small>Ішкі сервер қатесі</small></button><button class="error-card" data-error="503"><b>503</b><span>Service Unavailable</span><small>Қызмет уақытша қолжетімсіз</small></button>
+            </div><div class="error-result" id="errorResult"><b>Қате тестілеу панелі</b><p>Жоғарыдағы HTTP кодтарының бірін таңдаңыз. Серверден нақты статус коды және JSON жауабы алынады.</p><code>GET /api/lab8/errors/:code</code></div>
+          </div>
+          <div class="panel validation-rules"><div class="panel-heading"><div><h3>Қолданылған валидация ережелері</h3><p>MongoDB, MySQL және Sequelize модельдері үшін ортақ бизнес-ережелер.</p></div></div><div class="rule-list"><div><b>Тақырып / атау</b><span>Міндетті, 3–120/150 таңба</span></div><div><b>Сипаттама</b><span>Мәтін, ең көбі 2000 таңба</span></div><div><b>Басымдық</b><span>Төмен / Орташа / Жоғары</span></div><div><b>Тапсырма күйі</b><span>Жоспарда / Орындалуда / Аяқталды</span></div><div><b>Күн және ID</b><span>Күн форматы мен оң бүтін ID тексеріледі</span></div><div><b>Тегтер</b><span>1–30 таңбалық мәтіндер массиві</span></div></div></div>
+        </section>
+        <footer class="footer"><span>© 2026 DataHub Studio</span><span>Зертханалық жұмыс №7–8 · Деректер қоры, валидация және қателерді өңдеу</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal-head"><div><div class="eyebrow" id="modalEyebrow">NEW RECORD</div><h2 id="modalTitle">Жаңа жазба</h2></div><button class="close-modal" id="closeModal">×</button></div><form id="recordForm"><input type="hidden" id="recordId"><div id="formFields"></div><div class="modal-actions"><button type="button" class="secondary-button" id="cancelModal">Болдырмау</button><button type="submit" class="primary-button" id="saveRecord">Сақтау <span>→</span></button></div></form></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="/js/app.js"></script>
+</body>
+</html>
